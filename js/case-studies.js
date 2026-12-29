@@ -17,7 +17,7 @@ const CASE_STUDIES = {
       { value: "12%", label: "increase in race modeling accuracy", chart: "target", before: 21.25, after: 12 }
     ],
     description: [
-      "This tool helps race managers find the most cost-effective path to a minimum winning coalition. It pairs large language models with quantitative models and segments voters using data from i360, Data Trust and L2. It then works out what each campaign program costs per net vote, and simulates how the race could play out as conditions change.",
+      "This tool helps race managers find the most cost-effective path to a minimum winning coalition. It pairs large language models with quantitative models and segments voters using data from leading voter data providers. It then works out what each campaign program costs per net vote, and simulates how the race could play out as conditions change.",
       "Race managers start with the cheapest viable path to victory. From there they can adjust their programs and see how the odds of closing the gap shift across thousands of simulated elections."
     ],
     role: [
