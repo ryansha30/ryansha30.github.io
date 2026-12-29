@@ -228,6 +228,10 @@ footer a{padding-block:4px}
 #send svg{fill:none;stroke:currentColor;stroke-width:2;font-size:17px}
 #send:disabled{opacity:.4;cursor:default}
 
+/* Sparkle icon on the chat buttons */
+[data-chat]{display:inline-flex;align-items:center;gap:8px}
+.spark{flex:none;font-size:18px;color:var(--orange)}
+
 /* Case study panel */
 html:has(#case[open]){overflow:hidden;scrollbar-gutter:stable}
 #case{position:fixed;inset:0 0 0 auto;width:min(820px,100%);height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--paper);color:var(--ink);overflow:hidden;animation:slide .55s var(--ease)}
