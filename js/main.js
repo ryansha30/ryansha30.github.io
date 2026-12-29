@@ -271,7 +271,6 @@ panel.oncancel = e => { e.preventDefault(); closeCase(); };
 panel.onclick = e => { if (e.target === panel) closeCase(); };   // the dimmed page
 
 /* ---------- Contact (not connected yet) ---------- */
-$("form").onsubmit = e => { e.preventDefault(); $("form-status").textContent = "Preview only: your message wasn’t sent. The form isn’t connected yet."; };
 $("resume").onclick = () => { $("resume-status").textContent = "The resume file will be added here soon."; };
 
 /* ---------- Start (keeps typed text and the chat when the preview updates) ---------- */

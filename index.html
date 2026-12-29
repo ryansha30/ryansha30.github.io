@@ -84,10 +84,11 @@
       <button class="btn" id="resume">Download resume</button>
       <p class="status" id="resume-status" role="status"></p>
     </div>
-    <form id="form">
+    <form id="form" action="https://formspree.io/f/mzbklywp" method="POST">
       <label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required>
       <label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required>
       <label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="5" required></textarea>
+      <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
       <button class="btn solid">Send message</button>
       <p class="status" id="form-status" role="status"></p>
     </form>
@@ -125,5 +126,33 @@
 <script src="js/story.js"></script>
 <script src="js/motion.js"></script>
 <script src="js/main.js"></script>
+<script>
+(() => {
+  const form = document.getElementById('form');
+  const statusEl = document.getElementById('form-status');
+  const btn = form.querySelector('button');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    btn.disabled = true;
+    statusEl.textContent = 'Sending...';
+
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' }
+      });
+      if (!res.ok) throw new Error();
+      form.reset();
+      statusEl.textContent = 'Thanks! Your message has been sent.';
+    } catch {
+      statusEl.textContent = 'Something went wrong. Please try again.';
+    } finally {
+      btn.disabled = false;
+    }
+  });
+})();
+</script>
 </body>
 </html>
