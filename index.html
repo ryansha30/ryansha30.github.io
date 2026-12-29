@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SP Ryan portfolio</title>
+<meta name="claude:search" content="A one-page portfolio website for a product and AI leader, in black, white and grey with orange accents and wide bold type. A sticky menu slides its highlight between Home, My story, Works, Publications and Contact, a sub menu follows the projects, and titles and images animate as you scroll. Case study buttons open a side panel with charts and details. A Let's talk button opens a sample AI chat about the portfolio owner.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<header id="header">
+  <div class="bar">
+    <a class="logo" href="#home" aria-label="Shaun Patrick Ryan, home">SHAUN <span>PATRICK</span> <span>RYAN</span></a>
+    <nav id="nav" aria-label="Main">
+      <span class="pill" id="pill"></span>
+      <a href="#home" data-s="home">Home</a>
+      <a href="#story" data-s="story">My story</a>
+      <a href="#works" data-s="works">Works</a>
+      <a href="#publications" data-s="publications">Publications</a>
+      <a href="#contact" data-s="contact">Contact</a>
+    </nav>
+  </div>
+  <div class="sub" id="sub" inert>
+    <div class="subrow">
+      <button id="prev" aria-label="Previous project"><svg viewBox="0 0 10 10"><path d="M9 1v8L1 5z"/></svg></button>
+      <nav id="subnav" aria-label="Projects"></nav>
+      <button id="next" aria-label="Next project"><svg viewBox="0 0 10 10"><path d="M1 1v8l8-4z"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="home">
+    <div class="intro">
+      <h1><span class="row1"><span>Product.</span></span> <span class="row1"><span><em>Design.</em></span></span> <span class="row1 hot"><span>AI.</span></span></h1>
+      <p><span>Product &amp; AI Leader |</span> <span>GenAI &amp; Agentic Products |</span> <span>Product Strategy &amp; Enterprise Software |</span> <span>Product Operations |</span> <span>Product Design &amp; UX</span></p>
+      <div class="cta">
+        <a class="btn accent" href="#works">View works</a>
+        <button class="link" data-chat>Let’s talk</button>
+      </div>
+    </div>
+    <div class="portrait"><img src="img/portrait.jpg" alt="Black and white portrait of Shaun Patrick Ryan, smiling, in glasses, a dark blazer and open collar" width="1672" height="941"></div>
+  </section>
+
+  <section id="story">
+    <div class="arrows">
+      <button id="story-prev" aria-label="Earlier role"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg></button>
+      <button id="story-next" aria-label="Later role"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg></button>
+    </div>
+    <div class="shead">
+      <h2><em>My</em> story</h2>
+      <p>From junior IC to product director, here’s a snapshot of what I’ve done, and the lessons that stuck.</p>
+    </div>
+    <div id="story-scroll" tabindex="0" role="region" aria-label="Career timeline, use the left and right arrow keys"><ol id="story-track"></ol></div>
+    <div id="story-card" aria-live="polite"></div>
+  </section>
+
+  <section id="works">
+    <div class="head"><h2><em>Select</em> Works</h2><p>2024 to 2026</p></div>
+    <div id="projects"></div>
+  </section>
+
+  <div class="band" aria-hidden="true"><p>Product strategy <em>agentic AI</em> Enterprise software <em>design &amp; UX</em> Product operations</p></div>
+
+  <section id="publications">
+    <div class="photo"><img src="img/about.jpg" alt="Shaun Patrick Ryan, smiling, in glasses, a dark blazer and a white open-collar shirt" width="1460" height="1078" loading="lazy"></div>
+    <div class="bio">
+      <h2><em>Published</em> Work</h2>
+      <p class="lead">Learn more about how I think and tackle complex problems.</p>
+      <div class="lists">
+        <div><h3>Publications</h3><ul><li><a href="https://medium.com/@ryansha30/design-center-of-excellence-a-hybrid-dual-track-model-for-the-identification-and-implementation-709ee350aeed" target="_blank" rel="noopener">Design Center of Excellence: How To Build World-Class DesignOps</a></li><li><a href="https://medium.com/@ryansha30/application-teams-can-deliver-a-better-user-experience-part-1-user-studies-9f18a3b3ce4e" target="_blank" rel="noopener">Application Teams Can Deliver A Better User Experience: User Studies</a></li><li><a href="https://medium.com/@ryansha30/5-steps-to-better-cx-de13fc3016ad" target="_blank" rel="noopener">5 Steps To Better CX</a></li></ul></div>
+        <div><h3>Socials</h3><ul><li><a href="https://www.linkedin.com/in/shaunpatrickryan/" target="_blank" rel="noopener"><svg viewBox="0 0 448 512" aria-hidden="true"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0) Copyright 2024 Fonticons, Inc. --><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></svg>LinkedIn</a></li><li><a href="https://medium.com/@ryansha30" target="_blank" rel="noopener"><svg viewBox="0 0 640 512" aria-hidden="true"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0) Copyright 2024 Fonticons, Inc. --><path d="M180.5,74.262C80.813,74.262,0,155.633,0,256S80.819,437.738,180.5,437.738,361,356.373,361,256,280.191,74.262,180.5,74.262Zm288.25,10.646c-49.845,0-90.245,76.619-90.245,171.095s40.406,171.1,90.251,171.1,90.251-76.619,90.251-171.1H559C559,161.5,518.6,84.908,468.752,84.908Zm139.506,17.821c-17.526,0-31.735,68.628-31.735,153.274s14.2,153.274,31.735,153.274S640,340.631,640,256C640,171.351,625.785,102.729,608.258,102.729Z"/></svg>Medium</a></li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="ask">
+      <h2><em>C</em>ontact</h2>
+      <p>Have a role, a project or a question? Send a note, or take the resume with you.</p>
+      <button class="btn" id="resume">Download resume</button>
+      <p class="status" id="resume-status" role="status"></p>
+    </div>
+    <form id="form">
+      <label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required>
+      <label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required>
+      <label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="5" required></textarea>
+      <button class="btn solid">Send message</button>
+      <p class="status" id="form-status" role="status"></p>
+    </form>
+    <footer><span>© 2026 Shaun Patrick Ryan</span><a href="#home">Back to top</a></footer>
+  </section>
+</main>
+
+<button class="fab" id="fab" data-chat inert>Let’s talk</button>
+
+<aside id="chat" role="dialog" aria-label="Chat about Shaun Ryan" inert>
+  <div class="chead">
+    <span class="face"><img src="img/portrait.jpg" alt=""></span>
+    <div><strong>Ask about Shaun</strong><small>AI assistant, preview with sample answers</small></div>
+    <button id="reset">New chat</button>
+    <button id="close" aria-label="Close chat"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+  </div>
+  <div class="log" id="log" tabindex="0" aria-label="Conversation"></div>
+  <p class="sr" id="live" role="status"></p>
+  <div class="chips" id="chips"></div>
+  <form class="compose" id="compose">
+    <label class="sr" for="c-in">Your question</label>
+    <textarea id="c-in" rows="1" placeholder="Ask about experience, projects, approach"></textarea>
+    <button id="send" aria-label="Send"><svg viewBox="0 0 16 16"><path d="M8 14V2M3 7l5-5 5 5"/></svg></button>
+  </form>
+</aside>
+
+<dialog id="case" aria-labelledby="case-title">
+  <div class="cbar"><span>Case study</span><button id="case-close" aria-label="Close case study"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div>
+  <div id="case-scroll" tabindex="-1"><article id="case-body"></article></div>
+</dialog>
+
+<script src="js/data.js"></script>
+<script src="js/case-studies.js"></script>
+<script src="js/chat-answers.js"></script>
+<script src="js/story.js"></script>
+<script src="js/motion.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
