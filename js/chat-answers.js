@@ -3,8 +3,8 @@
    Everything else goes to the Cloudflare Worker, which holds the OpenAI key. */
 
 // EDIT THESE TWO. Both are safe to publish. Never put an OpenAI key in this file.
-const CHAT_URL = "https://portfolio-chat.YOUR-SUBDOMAIN.workers.dev";
-const TURNSTILE_SITE_KEY = "YOUR-TURNSTILE-SITE-KEY";
+const CHAT_URL = "https://portfolio-chat.ryansha30.workers.dev";
+const TURNSTILE_SITE_KEY = "0x4AAAAAAHHzRm6Con42Ekxz";
 
 const TOPICS = [
   { chip: "What does Shaun do?",
