@@ -136,7 +136,7 @@ const Motion = (() => {
       e.target.classList.add("in"); io.unobserve(e.target);
       setTimeout(() => { e.target.classList.remove("rise", "in"); e.target.style.transitionDelay = ""; }, 1100 + i * 70);
     }), { rootMargin: "0px 0px -6% 0px" });
-    $$(".head p, .meta > *, .case, .lists h3, .lists li, .note, .ask > p:not(.status), .ask .btn, #form > *:not(.status)")
+    $$(".tile, .head p, .meta > *, .case, .lists h3, .lists li, .note, .ask > p:not(.status), .ask .btn, #form > *:not(.status)")
       .forEach(e => { e.classList.add("rise"); io.observe(e); });
 
     addEventListener("scroll", run, { passive: true });

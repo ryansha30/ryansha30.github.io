@@ -78,59 +78,73 @@ h1{text-transform:uppercase;font-size:min(10.6vw,21svh,190px);line-height:.93;ma
 .fx .rise{opacity:0;transform:translateY(28px)}
 .fx .rise.in{opacity:1;transform:none;transition:opacity .8s var(--ease),transform .9s var(--ease)}
 
-/* My story */
-#story{--mist:#ebebeb;background:var(--mist);padding-block:clamp(60px,6.5vw,100px) clamp(56px,6vw,92px);scroll-margin-top:calc(var(--bar) - 1px)}
-.shead{padding-inline:var(--gut);display:grid;grid-template-columns:minmax(0,1fr);align-items:end;gap:14px clamp(24px,4vw,64px)}
-.shead p{grid-area:2/1;font-size:clamp(17px,1.5vw,21px);line-height:1.45;max-width:44em}
-/* Zero height, so the buttons float at the top right, stick below the menu, and leave with the section */
-.arrows{position:sticky;top:calc(var(--bar) + 18px);z-index:3;height:0;display:flex;gap:10px;justify-content:flex-end;align-items:start;padding-inline:var(--gut);pointer-events:none}
-.arrows button{flex:none;pointer-events:auto;background:var(--paper);box-shadow:0 0 0 7px var(--mist)}
-.arrows button{width:50px;height:50px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;font-size:18px;transition:background .25s,color .25s}
-.arrows button:hover:enabled{background:var(--ink);color:var(--paper)}
-.arrows button:disabled{color:#a5a5a5;border-color:#b5b5b5;cursor:default}
-.arrows svg{fill:none;stroke:currentColor;stroke-width:1.8}
-#story-scroll{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab;margin-top:clamp(36px,4vw,60px);outline:0}
-/* Keyboard focus shows on the current marker, not as a box around the timeline */
-#story-scroll:focus-visible .on .mark{box-shadow:0 0 0 3px var(--mist),0 0 0 5px var(--ink)}
-#story-scroll::-webkit-scrollbar{display:none}
-#story-scroll.drag{cursor:grabbing;user-select:none}
-/* --y is one year. Cards on the same side need four years of room (AI Leader after Customer Success). */
-#story-track{--y:206px;--lane:14px;list-style:none;margin:0;padding:0 var(--gut);width:max-content;display:grid;grid-template-rows:auto auto auto;grid-template-columns:calc(var(--years)*var(--y) + 40px)}
-#story-track li{grid-column:1;position:relative;width:min(804px,calc(100vw - 2*var(--gut)));margin-left:calc(var(--at)*var(--y));display:flex;flex-direction:column;cursor:pointer}
-#story-track li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#8a8a8a;transition:background .35s}
-#story-track .above{grid-row:1;align-self:end;padding-bottom:54px}
-#story-track .below{grid-row:3;align-self:start;padding-top:54px}
-.said,#story-card{padding:2px 0 6px 24px}
-.said{border-left:3px solid #8a8a8a;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.15fr);grid-template-rows:auto 1fr;column-gap:30px;transition:border-color .35s}
-.on .said{border-color:var(--orange)}
-.said .told{grid-area:1/2/3/3}
-.when2{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;font-size:16px;font-weight:600;color:#555}
-.when2 b{font-size:23px;line-height:1.2;font-weight:800;font-stretch:120%;letter-spacing:-.025em;color:#6b6b6b;transition:color .35s}
-#story h3{margin:12px 0 8px;font-size:25px;line-height:1.15;font-weight:800;font-stretch:115%;letter-spacing:-.02em}
-.told{font-size:16px;line-height:1.52;color:#333}
-.told mark{background:none;color:#b84500;font-weight:650}
-#story-card{display:none}
-.mark{position:absolute;z-index:1;left:1.5px;width:50px;height:50px;margin-left:-25px;border-radius:50%;background:var(--paper);color:#5a5a5a;display:grid;place-items:center;font-size:23px;transition:background .35s,color .35s,transform .45s var(--ease)}
-.above .mark{bottom:-4px}.below .mark{top:-4px}
-.mark svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-#story-scroll,#story-track{position:relative}
-#story-track .axis{grid-row:2;width:100%;margin:0;padding:0;height:calc(2*var(--lane) + 32px);cursor:inherit;display:block}
-#story-track .axis::before{left:-100vw;right:calc(-1*var(--gut));width:auto;background:linear-gradient(#cacaca 0 var(--lane),#0000 0 calc(100% - var(--lane)),#cacaca 0)}
-.axis i{position:absolute;left:calc(var(--at)*var(--y));width:calc(var(--len)*var(--y));height:var(--lane);background:#8a8a8a;transform-origin:0 0;transition:background .35s}
-.axis i.above{top:0}.axis i.below{bottom:0}
-#story-track .axis i{padding:0;margin:0}
-.axis span{position:absolute;left:calc(var(--at)*var(--y));top:var(--lane);line-height:32px;font-size:13px;color:#555;font-variant-numeric:tabular-nums;padding-left:7px}
-.axis span::before{content:"";position:absolute;left:0;top:10px;height:12px;width:1px;background:#8a8a8a}
-#story-track .on::before,.axis i.on{background:var(--orange)}
-.on .said b,#story-card b{color:var(--ink)}
-.on .mark{background:var(--orange);color:var(--black);transform:scale(1.14)}
-.wait .axis i,.wait .said,.wait .mark{opacity:0}
-.draw .axis i{animation:len .7s calc(var(--n)*.16s) var(--ease) both}
-.draw .mark{animation:popin .5s calc(var(--n)*.16s) var(--ease) both}
-.draw .said{animation:up .7s calc(.12s + var(--n)*.16s) var(--ease) both}
-@keyframes len{from{transform:scaleX(0)}}
-@keyframes popin{from{transform:scale(0)}}
-@keyframes up{from{opacity:0;transform:translateY(20px)}}
+/* My story: staggered tiles. Words and photos are in js/story.js */
+#story{--gap:24px;background:#ebebeb;padding:clamp(60px,6.5vw,100px) var(--gut);scroll-margin-top:calc(var(--bar) - 1px)}
+.clips{position:absolute;width:0;height:0}
+.tiles{display:flex;flex-wrap:wrap;gap:var(--gap)}
+.col{display:flex;flex-direction:column;gap:var(--gap)}
+.col,.tiles>.tile{flex:5 1 440px}
+.tiles>.wide{flex:7 1 620px}
+.col>*{flex:1 1 auto}
+.col>.shead,.col>.side{flex:none}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.shead{display:grid;gap:22px;padding:0 clamp(0px,3vw,48px) clamp(20px,3vw,44px) 0}
+.shead p{font-size:clamp(17px,1.4vw,20px);line-height:1.5;max-width:36em}
+.tile{--pad:clamp(22px,2.5vw,36px);position:relative;isolation:isolate;overflow:hidden;border-radius:28px;padding:var(--pad);display:flex;flex-direction:column;gap:22px;font-size:16px;line-height:1.52}
+.tile.small{--pad:clamp(22px,2vw,28px);gap:20px}
+.tile.orange{background:var(--orange);color:var(--black)}
+.tile.ink{background:var(--ink);color:var(--paper)}
+.tile.stone{background:#c4c4c4;color:var(--black)}
+.tile.white{background:#fff}
+.tile.ink .told{color:#dcdcdc}
+.tile h3{font-size:clamp(32px,3.1vw,45px);font-weight:800;font-stretch:125%;letter-spacing:-.035em;line-height:1.12;text-wrap:balance}
+.tile h3 em{font:italic 400 1.3em/0 "Instrument Serif",Georgia,serif;letter-spacing:-.02em}
+.tile.small h3{font-size:clamp(30px,2.4vw,35px)}
+.tile.side h3{font-size:clamp(32px,2.95vw,43px)}
+.tile.wide h3{font-size:clamp(36px,4vw,58px)}
+/* The panel at the foot of each tile */
+.now{border-radius:18px;padding:22px 26px 24px;background:var(--black);color:var(--paper);font-weight:500}
+.now h4{margin:0 0 8px;font:italic 400 28px/1.1 "Instrument Serif",Georgia,serif}
+.small .now{padding:20px 22px 22px}
+.tile[data-lesson=signal] .now,.tile.stone .now{background:var(--paper);color:var(--black)}
+.tile[data-lesson=future] .now{background:var(--orange);color:var(--black)}
+.tile[data-lesson=heroics] .now{background:var(--ink)}
+.tile[data-lesson=goodwork] .now{background:var(--mist);color:var(--black)}
+.side .now,.wide .now{display:flex;flex-wrap:wrap;gap:8px 28px}
+.side .now h4,.wide .now h4{margin:0}
+.side .now p,.wide .now p{flex:1 1 300px}
+/* Photo and shapes: everything is placed in percentages of .stage, so it scales as one drawing */
+.art{flex:1 0 auto;display:flex;align-items:center}
+.stage{position:relative;width:100%;margin-inline:auto;aspect-ratio:1}
+.stage img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;fill:#000;overflow:visible;pointer-events:none}
+.stage .tint{mix-blend-mode:multiply}
+[data-lesson=dropdowns] .art,[data-lesson=heroics] .art,[data-lesson=automate] .art{order:-1}
+[data-lesson=problem] .stage{height:100%;min-height:400px;aspect-ratio:auto}
+[data-lesson=problem] .stage img{width:88%;border-radius:50%}
+[data-lesson=problem] .stage svg{width:calc(100% + 36px)}
+[data-lesson=signal] .stage{max-width:560px;aspect-ratio:1.18}
+[data-lesson=signal] .stage img{left:7%;top:2%;width:86%;height:98%}
+[data-lesson=future] .stage{max-width:420px}
+[data-lesson=dropdowns] .art{align-items:flex-start}
+[data-lesson=dropdowns] .stage{flex:none;width:calc(100% + var(--pad));max-width:448px;aspect-ratio:1/1.02;margin:calc(-1*var(--pad)) calc(-1*var(--pad)) 0 auto}
+[data-lesson=dropdowns] .stage img{left:18%;width:82%;height:84%;border-radius:0 0 0 999px}
+[data-lesson=heroics] .stage{max-width:520px;aspect-ratio:1.3}
+[data-lesson=heroics] .stage img{left:9%;top:-4%;width:82%;height:107%}
+[data-lesson=goodwork] .stage{max-width:360px}
+[data-lesson=automate] .stage{max-width:680px;aspect-ratio:1.45}
+[data-lesson=automate] .stage img{left:13%;top:-4%;width:74%;height:107%}
+/* The first tile puts its photo beside the words when there is room */
+@media(min-width:641px){
+  .tile.side{display:grid;grid-template:"title art" auto "told art" 1fr "now now" auto/minmax(0,1.25fr) minmax(0,1fr);gap:20px 36px}
+  .side h3{grid-area:title}.side .art{grid-area:art}.side .told{grid-area:told}.side .now{grid-area:now;margin-top:8px}
+  .side .art{align-items:stretch}
+}
+@media(max-width:1230px){
+  .col,.tiles>.tile,.tiles>.wide{flex-basis:100%}
+  .col:not(.wide){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){.pair,.col:not(.wide){grid-template-columns:minmax(0,1fr)}}
 
 /* Works */
 #story,#works,.band,#publications,#contact{position:relative;z-index:1}
@@ -339,16 +353,6 @@ html:has(#case[open]){overflow:hidden;scrollbar-gutter:stable}
   .meta{display:grid;grid-template-columns:44px 1fr;column-gap:14px;align-items:center}
   .meta img{width:44px;height:44px;margin:0;grid-row:1/span 3}
   .meta b,.meta span{grid-column:2}
-  .shead p{grid-column:1/-1}
-  /* One year is shorter here, and the full text sits in one card below the timeline */
-  #story-track{--y:92px}
-  #story-track li{width:300px}
-  #story-track .said{display:block;border:0;background:none;padding:0 0 0 16px}
-  #story-track .said h3,#story-track .said .told{display:none}
-  #story-track .when2{display:block;font-size:15px;line-height:1.35}
-  #story-track .when2 b{display:block;font-size:20px}
-  #story-track .above{padding-bottom:58px}#story-track .below{padding-top:58px}
-  #story-card{display:block;margin:26px var(--gut) 0;padding:2px 0 4px 18px;border-left:3px solid var(--orange)}
   #publications,#contact{grid-template-columns:minmax(0,1fr)}
   .photo{aspect-ratio:1460/1078}
 }
