@@ -270,9 +270,6 @@ $("case-close").onclick = closeCase;
 panel.oncancel = e => { e.preventDefault(); closeCase(); };
 panel.onclick = e => { if (e.target === panel) closeCase(); };   // the dimmed page
 
-/* ---------- Contact (not connected yet) ---------- */
-$("resume").onclick = () => { $("resume-status").textContent = "The resume file will be added here soon."; };
-
 /* ---------- Start (keeps typed text and the chat when the preview updates) ---------- */
 const FIELDS = ["f-name", "f-email", "f-msg", "c-in"];
 const hot = window.claude?.hot;
