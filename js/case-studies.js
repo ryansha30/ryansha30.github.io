@@ -21,7 +21,7 @@ const CASE_STUDIES = {
       "Race managers start with the cheapest viable path to victory. From there they can adjust their programs and see how the odds of closing the gap shift across thousands of simulated elections."
     ],
     role: [
-      "As product lead, I set the vision and roadmap based on what campaign strategists and field teams told us they needed. I prioritized features, defined our success metrics, and kept engineering and design working in step with data science.",
+      "I set the vision and roadmap based on what campaign strategists and field teams told us they needed. I prioritized features, defined our success metrics, and kept engineering and design working in step with data science.",
       "I managed our data partnerships and integrations, and I was responsible for keeping the product within campaign finance and data privacy rules. I also oversaw model validation and forecast accuracy.",
       "I ran user testing with campaign staff, then planned the rollout and the training that went with it. PAC leadership and donors got regular progress updates from me along the way."
     ],
